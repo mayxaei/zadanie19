@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Zadanie 19 - walidacja formularza</title>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<style>
+        body { 
+            font-family:Verdana;  
+        }
+        .grupa-formularza { 
+            margin-bottom:10px; 
+            width:250px; 
+        }
+        input { 
+            width:100%; 
+            padding:8px; 
+            box-sizing:border-box; 
+        }
+        .Erroror { 
+            color:red; 
+            font-size:12px; 
+        }
+        button:disabled { 
+            opacity:0.5; 
+            cursor:not-allowed; 
+        }
+</style>
+</head>
+<body>
+
+    <h2>Rejestracja</h2>
+    <form id="formularz">
+        <div class="grupa-formularza">
+        <input type="text" id="imie" placeholder="Imię">
+        <div id="imieError" class="Erroror"></div>
+        </div>
+
+        <div class="grupa-formularza">
+        <input type="email" id="email" placeholder="Email">
+        <div id="emailError" class="Erroror"></div>
+        </div>
+ 
+        <div class="grupa-formularza">
+        <input type="haslo" id="haslo" placeholder="Hasło (min. 6 znaków)">
+        <div id="hasloError" class="Erroror"></div>
+        </div>
+ 
+        <div class="grupa-formularza">
+        <input type="haslo" id="potwierdz" placeholder="Potwierdź hasło">
+        <div id="potwierdzError" class="Erroror"></div>
+        </div>
+
+        <button type="submit" id="submitPrzycisk" disabled>Zarejestruj</button>
+</form>
+    <script>
+        $(document).ready(function() {
+            function validate() {
+                let isValid = true;
+ 
+                if ($('#imie').val().trim() === "") {
+                    $('#imieError').text("Pole nie może być puste");
+                    isValid = false;
+                } else {
+                    $('#imieError').text("");
+                }
+
+                let emailReg = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailReg.test($('#email').val())) {
+                    $('#emailError').text("Niepoprawny format email");
+                    isValid = false;
+                } else {
+                    $('#emailError').text("");
+                }
+
+                if ($('#haslo').val().length < 6) {
+                    $('#hasloError').text("Hasło musi mieć min. 6 znaków");
+                    isValid = false;
+                } else {
+                    $('#hasloError').text("");
+                }
+ 
+                if ($('#potwierdz').val() !== $('#haslo').val() || $('#potwierdz').val() === "") {
+                    $('#potwierdzError').text("Hasła nie są identyczne");
+                    isValid = false;
+                } else {
+                    $('#potwierdzError').text("");
+                }
+
+                $('#submitPrzycisk').prop('disabled', !isValid);
+            }
+ 
+            $('input').on('keyup', validate);
+            $('#formularz').on('submit', function(e) {
+                e.preventDefault();
+                alert("Formularz wysłany poprawnie!");
+            });
+        });
+</script>
+ 
+</body>
+</html>
